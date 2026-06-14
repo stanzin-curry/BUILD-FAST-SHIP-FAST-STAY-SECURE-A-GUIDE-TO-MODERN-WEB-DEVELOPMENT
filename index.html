@@ -1,0 +1,1787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>React Mastery — Web Design, Performance, Git & Secure Vibe Coding</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=JetBrains+Mono:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    /* ═══════════════════════════════════════
+       TOKENS
+    ═══════════════════════════════════════ */
+    :root {
+      --white:      #ffffff;
+      --off:        #f7f8fc;
+      --surface:    #f0f2f8;
+      --border:     #e2e6f0;
+      --border-mid: #cdd3e5;
+      --ink-faint:  #8892b0;
+      --ink-mid:    #4a5580;
+      --ink:        #1e2340;
+      --black:      #0d0f1a;
+
+      --react:      #61dafb;
+      --react-dark: #0891b2;
+      --react-bg:   rgba(97,218,251,.08);
+      --react-line: rgba(97,218,251,.3);
+
+      --green:      #22c55e;
+      --green-bg:   rgba(34,197,94,.08);
+      --green-line: rgba(34,197,94,.28);
+
+      --orange:     #f97316;
+      --orange-bg:  rgba(249,115,22,.08);
+      --orange-line:rgba(249,115,22,.28);
+
+      --red:        #ef4444;
+      --red-bg:     rgba(239,68,68,.08);
+      --red-line:   rgba(239,68,68,.25);
+
+      --purple:     #8b5cf6;
+      --purple-bg:  rgba(139,92,246,.08);
+
+      --code-bg:    #1a1e2e;
+      --code-text:  #cdd6f4;
+
+      --font-display: 'Syne', system-ui, sans-serif;
+      --font-body:    'DM Sans', system-ui, sans-serif;
+      --font-mono:    'JetBrains Mono', 'Courier New', monospace;
+
+      --max-w: 800px;
+      --r:     8px;
+      --r-lg:  14px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--white);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 17px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ═══════════════════════════════════════
+       PROGRESS BAR
+    ═══════════════════════════════════════ */
+    #progress {
+      position: fixed; top: 0; left: 0;
+      height: 3px; width: 0%;
+      background: linear-gradient(90deg, var(--react), var(--green));
+      z-index: 9999;
+      transition: width .12s linear;
+    }
+
+    /* ═══════════════════════════════════════
+       NAV
+    ═══════════════════════════════════════ */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 200;
+      height: 60px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 40px;
+      background: rgba(255,255,255,.9);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -.02em;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .nav-logo .atom {
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      background: var(--react-bg);
+      border: 1px solid var(--react-line);
+      display: grid; place-items: center;
+      font-size: 13px;
+    }
+    .nav-pills {
+      display: flex; gap: 4px; list-style: none;
+    }
+    .nav-pills a {
+      font-size: 13px; font-weight: 500;
+      color: var(--ink-mid);
+      text-decoration: none;
+      padding: 6px 14px;
+      border-radius: 100px;
+      transition: background .15s, color .15s;
+    }
+    .nav-pills a:hover {
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    /* ═══════════════════════════════════════
+       HERO
+    ═══════════════════════════════════════ */
+    .hero {
+      padding: 130px 24px 90px;
+      background: var(--off);
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+    /* Decorative circles */
+    .hero-deco {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero-deco-1 {
+      width: 500px; height: 500px;
+      right: -120px; top: -180px;
+      background: radial-gradient(circle, rgba(97,218,251,.12) 0%, transparent 70%);
+    }
+    .hero-deco-2 {
+      width: 320px; height: 320px;
+      left: -60px; bottom: -100px;
+      background: radial-gradient(circle, rgba(34,197,94,.09) 0%, transparent 70%);
+    }
+
+    .hero-tags {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      margin-bottom: 28px;
+    }
+    .tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px; font-weight: 600;
+      letter-spacing: .06em; text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 100px;
+      border: 1px solid;
+    }
+    .tag-react  { color: var(--react-dark); background: var(--react-bg); border-color: var(--react-line); }
+    .tag-perf   { color: var(--orange);     background: var(--orange-bg); border-color: var(--orange-line);}
+    .tag-git    { color: var(--purple);     background: var(--purple-bg); border-color: rgba(139,92,246,.28);}
+    .tag-secure { color: var(--green);      background: var(--green-bg);  border-color: var(--green-line); }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(38px, 6.5vw, 72px);
+      font-weight: 800;
+      line-height: 1.04;
+      letter-spacing: -.03em;
+      color: var(--ink);
+      margin-bottom: 24px;
+    }
+    .hero h1 em { font-style: normal; color: var(--react-dark); }
+    .hero h1 .g { font-style: normal; color: var(--green); }
+
+    .hero-sub {
+      font-size: 18px;
+      color: var(--ink-mid);
+      max-width: 580px;
+      line-height: 1.7;
+      margin-bottom: 36px;
+    }
+    .hero-stat-row {
+      display: flex; flex-wrap: wrap; gap: 28px;
+    }
+    .hero-stat {
+      display: flex; flex-direction: column; gap: 2px;
+    }
+    .hero-stat-num {
+      font-family: var(--font-display);
+      font-size: 28px; font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -.03em;
+    }
+    .hero-stat-label {
+      font-family: var(--font-mono);
+      font-size: 11px; color: var(--ink-faint);
+      letter-spacing: .06em; text-transform: uppercase;
+    }
+
+    /* ═══════════════════════════════════════
+       TOC
+    ═══════════════════════════════════════ */
+    .toc-wrap {
+      max-width: var(--max-w);
+      margin: 60px auto 0;
+      padding: 0 24px;
+    }
+    .toc-box {
+      background: var(--off);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      overflow: hidden;
+    }
+    .toc-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 22px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      user-select: none;
+      background: var(--white);
+    }
+    .toc-head-title {
+      font-family: var(--font-mono);
+      font-size: 12px; font-weight: 600;
+      letter-spacing: .1em; text-transform: uppercase;
+      color: var(--react-dark);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .toc-head-title::before { content: '⌂'; }
+    .toc-toggle-btn {
+      font-family: var(--font-mono);
+      font-size: 11px; color: var(--ink-faint);
+    }
+    .toc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      padding: 0;
+    }
+    .toc-section {
+      padding: 20px 24px;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .toc-section:nth-child(even) { border-right: none; }
+    .toc-section:nth-last-child(-n+2) { border-bottom: none; }
+    .toc-section-label {
+      font-family: var(--font-mono);
+      font-size: 10px; font-weight: 600;
+      letter-spacing: .12em; text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .toc-s1 .toc-section-label { color: var(--react-dark); }
+    .toc-s2 .toc-section-label { color: var(--orange); }
+    .toc-s3 .toc-section-label { color: var(--purple); }
+    .toc-s4 .toc-section-label { color: var(--green); }
+    .toc-section ul { list-style: none; }
+    .toc-section li { margin-bottom: 6px; }
+    .toc-section a {
+      font-size: 13.5px; color: var(--ink-mid);
+      text-decoration: none;
+      display: flex; align-items: flex-start; gap: 8px;
+      transition: color .15s;
+    }
+    .toc-section a span.num {
+      font-family: var(--font-mono);
+      font-size: 10px; color: var(--ink-faint);
+      flex-shrink: 0; padding-top: 4px;
+    }
+    .toc-section a:hover { color: var(--ink); }
+
+    /* ═══════════════════════════════════════
+       ARTICLE
+    ═══════════════════════════════════════ */
+    .article {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 72px 24px 120px;
+    }
+
+    /* ── Part Divider ── */
+    .part-divider {
+      display: flex; align-items: center; gap: 0;
+      margin: 80px 0 0;
+    }
+    .part-divider-bar {
+      flex: 1; height: 1px; background: var(--border);
+    }
+    .part-divider-label {
+      font-family: var(--font-mono);
+      font-size: 11px; font-weight: 600;
+      letter-spacing: .12em; text-transform: uppercase;
+      padding: 6px 16px;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      color: var(--ink-faint);
+    }
+
+    /* ── Part Header ── */
+    .part-header {
+      margin: 24px 0 50px;
+    }
+    .part-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px; font-weight: 600;
+      letter-spacing: .1em; text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .pe-react  { color: var(--react-dark); }
+    .pe-perf   { color: var(--orange); }
+    .pe-git    { color: var(--purple); }
+    .pe-secure { color: var(--green); }
+
+    .part-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 4.5vw, 46px);
+      font-weight: 800;
+      letter-spacing: -.03em;
+      color: var(--ink);
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+    .part-header p {
+      font-size: 16.5px;
+      color: var(--ink-mid);
+      max-width: 600px;
+      line-height: 1.7;
+    }
+
+    /* ── Chapter ── */
+    .chapter {
+      margin-bottom: 72px;
+      scroll-margin-top: 80px;
+    }
+    .chapter-label {
+      font-family: var(--font-mono);
+      font-size: 11px; font-weight: 600;
+      letter-spacing: .1em; text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-bottom: 10px;
+    }
+    h3.ch-title {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 3.2vw, 30px);
+      font-weight: 800;
+      letter-spacing: -.025em;
+      color: var(--ink);
+      line-height: 1.18;
+      margin-bottom: 22px;
+    }
+
+    /* ── Section H4 ── */
+    .article h4 {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      color: var(--ink);
+      margin: 38px 0 12px;
+      padding-left: 14px;
+      border-left: 3px solid var(--react);
+    }
+
+    /* ── Paragraphs ── */
+    .article p {
+      font-size: 17px;
+      color: var(--ink-mid);
+      margin-bottom: 20px;
+      line-height: 1.82;
+    }
+    .article p strong { color: var(--ink); font-weight: 600; }
+
+    .lead-p {
+      font-size: 19px !important;
+      color: var(--ink) !important;
+      font-weight: 300;
+      line-height: 1.72 !important;
+    }
+
+    /* ── Inline code ── */
+    code {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 1px 6px;
+      color: var(--react-dark);
+    }
+
+    /* ── Code blocks ── */
+    .code-wrap {
+      margin: 28px 0;
+      border-radius: var(--r);
+      overflow: hidden;
+      border: 1px solid #2a2f45;
+    }
+    .code-header {
+      display: flex; align-items: center; justify-content: space-between;
+      background: #12162a;
+      padding: 10px 18px;
+    }
+    .code-dots {
+      display: flex; gap: 6px;
+    }
+    .code-dot {
+      width: 11px; height: 11px;
+      border-radius: 50%;
+    }
+    .dot-r { background: #ff5f56; }
+    .dot-y { background: #ffbd2e; }
+    .dot-g { background: #27c93f; }
+    .code-lang {
+      font-family: var(--font-mono);
+      font-size: 11px; font-weight: 600;
+      letter-spacing: .1em; text-transform: uppercase;
+      color: #5a6480;
+    }
+    pre {
+      background: var(--code-bg);
+      padding: 22px 22px;
+      overflow-x: auto;
+      margin: 0;
+    }
+    pre code {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      line-height: 1.75;
+      color: var(--code-text);
+      background: none;
+      border: none;
+      padding: 0;
+      border-radius: 0;
+    }
+    /* Syntax colors */
+    .kw   { color: #cba6f7; }
+    .fn   { color: #89dceb; }
+    .str  { color: #a6e3a1; }
+    .cmt  { color: #45475a; font-style: italic; }
+    .num  { color: #fab387; }
+    .cls  { color: #f38ba8; }
+    .attr { color: #89b4fa; }
+    .git-cmd { color: #f9e2af; }
+    .git-flag{ color: #cba6f7; }
+    .git-arg { color: #a6e3a1; }
+
+    /* ── Callouts ── */
+    .callout {
+      display: flex; gap: 16px; align-items: flex-start;
+      padding: 18px 22px;
+      border-radius: var(--r);
+      margin: 28px 0;
+      border: 1px solid;
+    }
+    .callout-ico { font-size: 18px; flex-shrink: 0; margin-top: 2px; }
+    .callout-body { flex: 1; }
+    .callout-title {
+      font-family: var(--font-mono);
+      font-size: 11px; font-weight: 600;
+      letter-spacing: .1em; text-transform: uppercase;
+      margin-bottom: 7px;
+    }
+    .callout p { font-size: 15px !important; margin-bottom: 0 !important; line-height: 1.65 !important; color: inherit !important; }
+
+    .c-react  { background: var(--react-bg);  border-color: var(--react-line); }
+    .c-react  .callout-title { color: var(--react-dark); }
+
+    .c-warn   { background: var(--orange-bg); border-color: var(--orange-line); }
+    .c-warn   .callout-title { color: var(--orange); }
+
+    .c-danger { background: var(--red-bg);    border-color: var(--red-line); }
+    .c-danger .callout-title { color: var(--red); }
+
+    .c-good   { background: var(--green-bg);  border-color: var(--green-line); }
+    .c-good   .callout-title { color: var(--green); }
+
+    .c-purple { background: var(--purple-bg); border-color: rgba(139,92,246,.28); }
+    .c-purple .callout-title { color: var(--purple); }
+
+    /* ── Blockquote ── */
+    blockquote {
+      border-left: 4px solid var(--react);
+      padding: 16px 24px;
+      margin: 32px 0;
+      background: var(--react-bg);
+      border-radius: 0 var(--r) var(--r) 0;
+    }
+    blockquote p {
+      font-family: var(--font-display) !important;
+      font-size: 18px !important;
+      font-weight: 600 !important;
+      color: var(--ink) !important;
+      font-style: italic;
+      line-height: 1.55 !important;
+      margin: 0 !important;
+    }
+
+    /* ── Cards ── */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+      gap: 14px;
+      margin: 24px 0;
+    }
+    .card {
+      background: var(--off);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 18px 20px;
+      transition: box-shadow .2s, border-color .2s;
+    }
+    .card:hover {
+      border-color: var(--border-mid);
+      box-shadow: 0 4px 20px rgba(30,35,64,.06);
+    }
+    .card-icon { font-size: 22px; margin-bottom: 10px; }
+    .card-name {
+      font-family: var(--font-display);
+      font-size: 15px; font-weight: 700;
+      color: var(--ink); margin-bottom: 6px;
+    }
+    .card-desc { font-size: 13px; color: var(--ink-faint); line-height: 1.55; }
+
+    /* ── Checklist ── */
+    .checklist {
+      list-style: none;
+      margin: 20px 0;
+    }
+    .checklist li {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 15.5px;
+      color: var(--ink-mid);
+      line-height: 1.6;
+    }
+    .checklist li:last-child { border-bottom: none; }
+    .checklist li::before {
+      content: '✓';
+      font-family: var(--font-mono);
+      font-size: 12px; font-weight: 700;
+      color: var(--green);
+      background: var(--green-bg);
+      border: 1px solid var(--green-line);
+      border-radius: 50%;
+      width: 22px; height: 22px;
+      display: grid; place-items: center;
+      flex-shrink: 0; margin-top: 1px;
+    }
+    .checklist li strong { color: var(--ink); }
+
+    /* danger checklist */
+    .danger-list { list-style: none; margin: 20px 0; }
+    .danger-list li {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 15.5px; color: var(--ink-mid); line-height: 1.6;
+    }
+    .danger-list li:last-child { border-bottom: none; }
+    .danger-list li::before {
+      content: '✕';
+      font-family: var(--font-mono);
+      font-size: 11px; font-weight: 700;
+      color: var(--red);
+      background: var(--red-bg);
+      border: 1px solid var(--red-line);
+      border-radius: 50%;
+      width: 22px; height: 22px;
+      display: grid; place-items: center;
+      flex-shrink: 0; margin-top: 1px;
+    }
+
+    /* ── Git command table ── */
+    .git-table { width: 100%; border-collapse: collapse; margin: 24px 0; }
+    .git-table th {
+      font-family: var(--font-mono);
+      font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--ink-faint);
+      text-align: left;
+      padding: 10px 14px;
+      border-bottom: 2px solid var(--border);
+    }
+    .git-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+      vertical-align: top;
+    }
+    .git-table tr:last-child td { border-bottom: none; }
+    .git-table tr:hover td { background: var(--off); }
+    .git-table code { font-size: 12.5px; }
+    .git-table td:nth-child(2) { color: var(--ink-mid); }
+
+    /* ── Perf meter visual ── */
+    .perf-metric {
+      background: var(--off);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 16px 20px;
+      margin: 8px 0;
+    }
+    .perf-metric-head {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 8px;
+    }
+    .perf-metric-name { font-size: 14px; font-weight: 600; color: var(--ink); }
+    .perf-metric-val {
+      font-family: var(--font-mono);
+      font-size: 13px; font-weight: 600;
+    }
+    .val-good  { color: var(--green); }
+    .val-warn  { color: var(--orange); }
+    .val-bad   { color: var(--red); }
+    .perf-bar-bg {
+      height: 6px; border-radius: 3px; background: var(--border);
+    }
+    .perf-bar-fill {
+      height: 100%; border-radius: 3px;
+      transition: width .6s ease;
+    }
+    .fill-good  { background: var(--green); }
+    .fill-warn  { background: var(--orange); }
+    .fill-bad   { background: var(--red); }
+    .perf-metric-desc { font-size: 12.5px; color: var(--ink-faint); margin-top: 6px; }
+
+    /* ── Two-col compare ── */
+    .compare {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 16px; margin: 24px 0;
+    }
+    .compare-side { border-radius: var(--r); overflow: hidden; border: 1px solid; }
+    .compare-bad  { border-color: var(--red-line); }
+    .compare-good { border-color: var(--green-line); }
+    .compare-label {
+      font-family: var(--font-mono);
+      font-size: 11px; font-weight: 700;
+      letter-spacing: .1em; text-transform: uppercase;
+      padding: 8px 14px;
+    }
+    .compare-bad  .compare-label { background: var(--red-bg);   color: var(--red); }
+    .compare-good .compare-label { background: var(--green-bg); color: var(--green); }
+    .compare-side pre { margin: 0; border-radius: 0; }
+    .compare-side .code-wrap { margin: 0; border: none; border-radius: 0; }
+
+    /* ── Roadmap ── */
+    .rm { display: flex; flex-direction: column; margin: 32px 0; }
+    .rm-item {
+      display: flex; gap: 20px;
+    }
+    .rm-spine {
+      display: flex; flex-direction: column; align-items: center;
+      flex-shrink: 0;
+    }
+    .rm-num {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      display: grid; place-items: center;
+      font-family: var(--font-mono);
+      font-size: 12px; font-weight: 700;
+      flex-shrink: 0;
+    }
+    .rm-n1 { background: var(--react-bg);  color: var(--react-dark); border: 1.5px solid var(--react-line); }
+    .rm-n2 { background: var(--orange-bg); color: var(--orange);     border: 1.5px solid var(--orange-line);}
+    .rm-n3 { background: var(--purple-bg); color: var(--purple);     border: 1.5px solid rgba(139,92,246,.3);}
+    .rm-n4 { background: var(--green-bg);  color: var(--green);      border: 1.5px solid var(--green-line); }
+    .rm-line {
+      width: 1.5px; flex: 1; min-height: 20px;
+      background: var(--border); margin: 4px 0;
+    }
+    .rm-body { padding: 4px 0 32px; flex: 1; }
+    .rm-phase {
+      font-family: var(--font-mono);
+      font-size: 11px; font-weight: 600;
+      letter-spacing: .1em; text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .rm-item:nth-child(1) .rm-phase { color: var(--react-dark); }
+    .rm-item:nth-child(3) .rm-phase { color: var(--orange); }
+    .rm-item:nth-child(5) .rm-phase { color: var(--purple); }
+    .rm-item:nth-child(7) .rm-phase { color: var(--green); }
+    .rm-body h5 {
+      font-family: var(--font-display);
+      font-size: 17px; font-weight: 700;
+      color: var(--ink); margin-bottom: 6px;
+    }
+    .rm-body p { font-size: 15px !important; margin-bottom: 0 !important; }
+
+    /* ── Section divider ── */
+    .sec-divider {
+      height: 1px; background: var(--border);
+      margin: 60px 0;
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--ink);
+      padding: 52px 24px;
+      text-align: center;
+    }
+    footer p {
+      font-family: var(--font-mono);
+      font-size: 13px; color: var(--ink-faint);
+      line-height: 1.85;
+    }
+    footer strong { color: #8892b0; }
+    footer .footer-tags {
+      display: flex; justify-content: center;
+      flex-wrap: wrap; gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 640px) {
+      nav { padding: 0 16px; }
+      .nav-pills { display: none; }
+      .toc-grid { grid-template-columns: 1fr; }
+      .toc-section { border-right: none; }
+      .toc-section:nth-last-child(-n+2) { border-bottom: 1px solid var(--border); }
+      .toc-section:last-child { border-bottom: none; }
+      .compare { grid-template-columns: 1fr; }
+      .card-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .card-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--off); }
+    ::-webkit-scrollbar-thumb { background: var(--border-mid); border-radius: 3px; }
+  </style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">
+    <span class="atom">⚛</span>
+    ReactMastery
+  </a>
+  <ul class="nav-pills">
+    <li><a href="#part1">Design</a></li>
+    <li><a href="#part2">Performance</a></li>
+    <li><a href="#part3">Git</a></li>
+    <li><a href="#part4">Security</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-deco hero-deco-1"></div>
+  <div class="hero-deco hero-deco-2"></div>
+  <div class="hero-inner">
+    <div class="hero-tags">
+      <span class="tag tag-react">⚛ React Web Design</span>
+      <span class="tag tag-perf">⚡ Performance</span>
+      <span class="tag tag-git">⎇ Git Commands</span>
+      <span class="tag tag-secure">🔒 Secure Vibe Coding</span>
+    </div>
+    <h1>Build <em>Faster</em>,<br>Ship <em>Smarter</em>,<br>Stay <span class="g">Secure</span></h1>
+    <p class="hero-sub">
+      The complete guide to designing beautiful React applications, optimizing for blazing-fast load times, mastering essential Git workflows, and staying secure while vibe coding with AI tools.
+    </p>
+    <div class="hero-stat-row">
+      <div class="hero-stat">
+        <div class="hero-stat-num">14</div>
+        <div class="hero-stat-label">Chapters</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">4</div>
+        <div class="hero-stat-label">Topics</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">10K</div>
+        <div class="hero-stat-label">Words</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">50+</div>
+        <div class="hero-stat-label">Code Examples</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- TOC -->
+<div class="toc-wrap">
+  <div class="toc-box">
+    <div class="toc-head" onclick="toggleTOC()">
+      <div class="toc-head-title">Table of Contents</div>
+      <span class="toc-toggle-btn" id="toc-lbl">Collapse ↑</span>
+    </div>
+    <div id="toc-body">
+      <div class="toc-grid">
+        <div class="toc-section toc-s1">
+          <div class="toc-section-label">Part I · React Web Design</div>
+          <ul>
+            <li><a href="#ch1"><span class="num">01</span>Design Principles for React Apps</a></li>
+            <li><a href="#ch2"><span class="num">02</span>Component Architecture & UI Patterns</a></li>
+            <li><a href="#ch3"><span class="num">03</span>Responsive Design & CSS in React</a></li>
+            <li><a href="#ch4"><span class="num">04</span>Animation & Micro-interactions</a></li>
+          </ul>
+        </div>
+        <div class="toc-section toc-s2">
+          <div class="toc-section-label">Part II · React Performance</div>
+          <ul>
+            <li><a href="#ch5"><span class="num">05</span>Core Web Vitals & Metrics</a></li>
+            <li><a href="#ch6"><span class="num">06</span>Code Splitting & Lazy Loading</a></li>
+            <li><a href="#ch7"><span class="num">07</span>Memoization, Hooks & State</a></li>
+            <li><a href="#ch8"><span class="num">08</span>Bundle Optimization & Tooling</a></li>
+          </ul>
+        </div>
+        <div class="toc-section toc-s3">
+          <div class="toc-section-label">Part III · Git Commands</div>
+          <ul>
+            <li><a href="#ch9"><span class="num">09</span>Essential Daily Git Workflows</a></li>
+            <li><a href="#ch10"><span class="num">10</span>Branching, Merging & Rebasing</a></li>
+            <li><a href="#ch11"><span class="num">11</span>Advanced Git for Team Projects</a></li>
+          </ul>
+        </div>
+        <div class="toc-section toc-s4">
+          <div class="toc-section-label">Part IV · Secure Vibe Coding</div>
+          <ul>
+            <li><a href="#ch12"><span class="num">12</span>What Is Vibe Coding & Its Risks</a></li>
+            <li><a href="#ch13"><span class="num">13</span>Security Checklist for AI-Assisted Code</a></li>
+            <li><a href="#ch14"><span class="num">14</span>Sustainable & Safe AI Dev Habits</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     ARTICLE
+═══════════════════════════════════════ -->
+<main class="article">
+
+  <!-- Intro -->
+  <div class="chapter" id="intro">
+    <p class="lead-p">
+      React is no longer just a UI library — it's the foundation of an entire ecosystem for building modern web experiences. In 2025, the expectations from React applications are higher than ever: pixel-perfect design, sub-second load times, clean collaborative codebases via Git, and increasingly, AI-assisted development workflows that must be handled securely.
+    </p>
+    <p>This guide gives you all four. We'll walk through designing excellent React interfaces, making them fast enough to score 95+ on PageSpeed, mastering the Git commands that keep teams in sync, and staying safe when you're vibe coding with AI tools — because speed without security is just debt you'll pay later.</p>
+  </div>
+
+  <!-- ─── PART 1 ─── -->
+  <div class="part-divider">
+    <div class="part-divider-bar"></div>
+    <div class="part-divider-label">Part One</div>
+    <div class="part-divider-bar"></div>
+  </div>
+
+  <div class="part-header" id="part1">
+    <div class="part-eyebrow pe-react">⚛ Part I</div>
+    <h2>React Web Design</h2>
+    <p>How to design React applications that look intentional, feel responsive, and hold up across every screen size — from component architecture to animation.</p>
+  </div>
+
+  <!-- Chapter 1 -->
+  <div class="chapter" id="ch1">
+    <div class="chapter-label">Chapter 01</div>
+    <h3 class="ch-title">Design Principles for React Applications</h3>
+
+    <p class="lead-p">Good React design is not about following a framework's default styles — it is about making deliberate decisions about hierarchy, spacing, color, and motion that serve your users' mental model of your product.</p>
+
+    <p>The most common mistake React developers make with UI is thinking of design as something that happens after the code works. In reality, the best React applications are designed from the component level up — each component has a clear visual role, a clear data responsibility, and a clear interaction model before a line of code is written.</p>
+
+    <h4>Design Tokens: The Foundation of Consistency</h4>
+    <p>Design tokens are the smallest named design decisions in your system: colors, font sizes, spacing values, border radii, shadow values. Storing them as CSS custom properties (variables) ensures they are accessible throughout your stylesheet, can be themed, and can be changed in one place when your brand evolves.</p>
+
+    <div class="code-wrap">
+      <div class="code-header"><div class="code-dots"><div class="code-dot dot-r"></div><div class="code-dot dot-y"></div><div class="code-dot dot-g"></div></div><div class="code-lang">CSS · tokens.css</div></div>
+      <pre><code><span class="cmt">/* Color palette */</span>
+<span class="attr">:root</span> {
+  <span class="attr">--color-brand</span>:       <span class="str">#6366f1</span>;
+  <span class="attr">--color-brand-light</span>: <span class="str">#a5b4fc</span>;
+  <span class="attr">--color-surface</span>:     <span class="str">#f8fafc</span>;
+  <span class="attr">--color-border</span>:      <span class="str">#e2e8f0</span>;
+  <span class="attr">--color-text</span>:        <span class="str">#1e293b</span>;
+  <span class="attr">--color-text-muted</span>:  <span class="str">#64748b</span>;
+
+  <span class="cmt">/* Spacing scale (4px base) */</span>
+  <span class="attr">--space-1</span>: <span class="str">4px</span>;
+  <span class="attr">--space-2</span>: <span class="str">8px</span>;
+  <span class="attr">--space-4</span>: <span class="str">16px</span>;
+  <span class="attr">--space-6</span>: <span class="str">24px</span>;
+  <span class="attr">--space-8</span>: <span class="str">32px</span>;
+  <span class="attr">--space-12</span>: <span class="str">48px</span>;
+
+  <span class="cmt">/* Typography */</span>
+  <span class="attr">--text-xs</span>:   <span class="str">12px</span>;
+  <span class="attr">--text-sm</span>:   <span class="str">14px</span>;
+  <span class="attr">--text-base</span>: <span class="str">16px</span>;
+  <span class="attr">--text-lg</span>:   <span class="str">20px</span>;
+  <span class="attr">--text-2xl</span>:  <span class="str">28px</span>;
+  <span class="attr">--text-4xl</span>:  <span class="str">42px</span>;
+
+  <span class="cmt">/* Border radius */</span>
+  <span class="attr">--radius-sm</span>: <span class="str">4px</span>;
+  <span class="attr">--radius</span>:    <span class="str">8px</span>;
+  <span class="attr">--radius-lg</span>: <span class="str">16px</span>;
+  <span class="attr">--radius-full</span>: <span class="str">9999px</span>;
+}</code></pre>
+    </div>
+
+    <h4>Visual Hierarchy: Make Every Pixel Earn Its Place</h4>
+    <p>Visual hierarchy is how you guide users' eyes through your interface. In React applications, hierarchy is created through size contrast (large headings vs. small labels), weight contrast (bold titles vs. light body text), color contrast (bright CTAs vs. muted secondary actions), and spacing (generous whitespace around important elements, tight spacing for grouped items).</p>
+
+    <p>A reliable rule: if everything feels equally important, nothing is. Every screen should have one primary action — the single most important thing a user can do. That action gets the most visual weight. Secondary actions are visually quieter. Tertiary options (help links, settings, escape hatches) are quieter still.</p>
+
+    <h4>Typography in React: A Practical System</h4>
+    <p>Typography does more work than any other design element in most applications. A practical typographic system for React includes a clear heading hierarchy (H1 through H4), a comfortable body size (16–18px), a small size for labels and captions (12–13px), and a monospace face for code. Pair a characterful display face for headings with a highly readable sans-serif for body text — this contrast creates personality without sacrificing legibility.</p>
+  </div>
+
+  <!-- Chapter 2 -->
+  <div class="chapter" id="ch2">
+    <div class="chapter-label">Chapter 02</div>
+    <h3 class="ch-title">Component Architecture & UI Patterns</h3>
+
+    <p>The best React UIs are the product of good component architecture — components that do one thing, are easily composable, and whose visual behavior is predictable. Bad component architecture leads to UI that is hard to maintain, hard to test, and impossible to make consistent.</p>
+
+    <h4>The Atomic Design Pattern in React</h4>
+    <p>Atomic Design, introduced by Brad Frost, gives us a vocabulary for structuring components from the most granular to the most complex: <strong>Atoms</strong> (Button, Input, Badge — individual UI elements), <strong>Molecules</strong> (SearchBar = Input + Button, FormField = Label + Input + Error), <strong>Organisms</strong> (Navbar, ProductCard, UserProfile), <strong>Templates</strong> (page layouts without real data), and <strong>Pages</strong> (templates with real data).</p>
+
+    <div class="code-wrap">
+      <div class="code-header"><div class="code-dots"><div class="code-dot dot-r"></div><div class="code-dot dot-y"></div><div class="code-dot dot-g"></div></div><div class="code-lang">JSX · Button Atom</div></div>
+      <pre><code><span class="cmt">// atoms/Button.jsx — a versatile, accessible Button atom</span>
+<span class="kw">const</span> variants = {
+  primary:   <span class="str">'bg-brand text-white hover:bg-brand-dark'</span>,
+  secondary: <span class="str">'bg-surface border border-border text-ink hover:bg-gray-100'</span>,
+  ghost:     <span class="str">'text-brand hover:bg-brand-light/20'</span>,
+  danger:    <span class="str">'bg-red-500 text-white hover:bg-red-600'</span>,
+};
+
+<span class="kw">export function</span> <span class="fn">Button</span>({
+  children,
+  variant = <span class="str">'primary'</span>,
+  size = <span class="str">'md'</span>,
+  loading = <span class="num">false</span>,
+  disabled,
+  onClick,
+  ...props
+}) {
+  <span class="kw">return</span> (
+    &lt;button
+      className={`btn btn-${size} ${variants[variant]}`}
+      disabled={disabled || loading}
+      onClick={onClick}
+      {...props}
+    &gt;
+      {loading &amp;&amp; &lt;<span class="cls">Spinner</span> size=<span class="str">"sm"</span> /&gt;}
+      {children}
+    &lt;/button&gt;
+  );
+}</code></pre>
+    </div>
+
+    <h4>Compound Components Pattern</h4>
+    <p>The Compound Components pattern is one of the most powerful patterns in React for building flexible, composable UI. Instead of a single monolithic component with many props, you expose several smaller components that work together through shared context:</p>
+
+    <div class="code-wrap">
+      <div class="code-header"><div class="code-dots"><div class="code-dot dot-r"></div><div class="code-dot dot-y"></div><div class="code-dot dot-g"></div></div><div class="code-lang">JSX · Compound Component</div></div>
+      <pre><code><span class="kw">import</span> { createContext, useContext, useState } <span class="kw">from</span> <span class="str">'react'</span>;
+
+<span class="kw">const</span> AccordionCtx = <span class="fn">createContext</span>(<span class="num">null</span>);
+
+<span class="kw">export function</span> <span class="fn">Accordion</span>({ children, defaultOpen = <span class="num">null</span> }) {
+  <span class="kw">const</span> [open, setOpen] = <span class="fn">useState</span>(defaultOpen);
+  <span class="kw">return</span> (
+    &lt;<span class="cls">AccordionCtx</span>.Provider value={{ open, setOpen }}&gt;
+      &lt;div className=<span class="str">"accordion"</span>&gt;{children}&lt;/div&gt;
+    &lt;/<span class="cls">AccordionCtx</span>.Provider&gt;
+  );
+}
+
+<span class="cls">Accordion</span>.Item = <span class="kw">function</span> <span class="fn">Item</span>({ id, children }) { <span class="kw">return</span> &lt;div&gt;{children}&lt;/div&gt;; };
+
+<span class="cls">Accordion</span>.Trigger = <span class="kw">function</span> <span class="fn">Trigger</span>({ id, children }) {
+  <span class="kw">const</span> { open, setOpen } = <span class="fn">useContext</span>(AccordionCtx);
+  <span class="kw">return</span> (
+    &lt;button onClick={() =&gt; <span class="fn">setOpen</span>(open === id ? <span class="num">null</span> : id)}&gt;
+      {children} {open === id ? <span class="str">'▲'</span> : <span class="str">'▼'</span>}
+    &lt;/button&gt;
+  );
+};
+
+<span class="cls">Accordion</span>.Content = <span class="kw">function</span> <span class="fn">Content</span>({ id, children }) {
+  <span class="kw">const</span> { open } = <span class="fn">useContext</span>(AccordionCtx);
+  <span class="kw">return</span> open === id ? &lt;div&gt;{children}&lt;/div&gt; : <span class="num">null</span>;
+};</code></pre>
+    </div>
+
+    <div class="callout c-react">
+      <div class="callout-ico">⚛</div>
+      <div class="callout-body">
+        <div class="callout-title">Design System Tip</div>
+        <p>Invest in a proper design system early — even a simple one. Components built without a system tend to diverge visually over time. A set of tokens, 10–15 well-built atoms, and clear conventions pays compounding dividends as your application grows.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chapter 3 -->
+  <div class="chapter" id="ch3">
+    <div class="chapter-label">Chapter 03</div>
+    <h3 class="ch-title">Responsive Design & CSS in React</h3>
+
+    <p>Responsive design in React in 2025 means choosing a CSS strategy that works well with component architecture, handles theming cleanly, and does not create specificity conflicts that are impossible to debug. The main choices are CSS Modules, Tailwind CSS, CSS-in-JS (like styled-components or Emotion), and plain CSS with BEM conventions.</p>
+
+    <h4>Tailwind CSS: The Modern Default</h4>
+    <p>Tailwind CSS has become the most popular CSS solution in the React ecosystem for good reason. Its utility-first approach maps naturally to the component model — styles are colocated with markup, specificity conflicts are rare, and the constraint of a design system is built in. The responsive prefixes (<code>sm:</code>, <code>md:</code>, <code>lg:</code>) make responsive layouts intuitive:</p>
+
+    <div class="code-wrap">
+      <div class="code-header"><div class="code-dots"><div class="code-dot dot-r"></div><div class="code-dot dot-y"></div><div class="code-dot dot-g"></div></div><div class="code-lang">JSX · Responsive Layout</div></div>
+      <pre><code><span class="kw">function</span> <span class="fn">ProductGrid</span>({ products }) {
+  <span class="kw">return</span> (
+    <span class="cmt">{/* 1 col on mobile, 2 on tablet, 3 on desktop, 4 on wide */}</span>
+    &lt;div className=<span class="str">"grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"</span>&gt;
+      {products.<span class="fn">map</span>(product =&gt; (
+        &lt;<span class="cls">ProductCard</span>
+          key={product.id}
+          title={product.title}
+          price={product.price}
+          image={product.image}
+        /&gt;
+      ))}
+    &lt;/div&gt;
+  );
+}
+
+<span class="kw">function</span> <span class="fn">ProductCard</span>({ title, price, image }) {
+  <span class="kw">return</span> (
+    &lt;article className=<span class="str">"bg-white rounded-xl border border-gray-200 overflow-hidden
+                        hover:shadow-lg hover:-translate-y-1 transition-all duration-200"</span>&gt;
+      &lt;img src={image} alt={title}
+           className=<span class="str">"w-full aspect-square object-cover"</span> /&gt;
+      &lt;div className=<span class="str">"p-4"</span>&gt;
+        &lt;h3 className=<span class="str">"font-semibold text-gray-900 truncate"</span>&gt;{title}&lt;/h3&gt;
+        &lt;p className=<span class="str">"text-brand font-bold mt-1"</span>&gt;${price}&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/article&gt;
+  );
+}</code></pre>
+    </div>
+
+    <h4>Container Queries: The Future of Responsive Components</h4>
+    <p>Media queries respond to the viewport width — but React components are reused in many different container sizes. Container queries, now supported across all modern browsers, allow components to respond to the size of their container rather than the viewport. This is the right mental model for component-based design and will become standard practice over the next few years.</p>
+  </div>
+
+  <!-- Chapter 4 -->
+  <div class="chapter" id="ch4">
+    <div class="chapter-label">Chapter 04</div>
+    <h3 class="ch-title">Animation & Micro-interactions</h3>
+
+    <p>Animation in React is not decoration — it is communication. A well-timed micro-interaction tells the user that their action was received, signals state transitions, and makes an interface feel alive and responsive. Poor animation, on the other hand, creates cognitive friction and makes applications feel slow even when they are technically fast.</p>
+
+    <h4>CSS Transitions: Start Here</h4>
+    <p>For most UI animations — hover states, appearing/disappearing elements, color changes — CSS transitions are the right tool. They are hardware-accelerated, require no JavaScript, and cannot block the main thread. The golden rule: animate only <code>transform</code> and <code>opacity</code> for the best performance. Animating <code>width</code>, <code>height</code>, <code>margin</code>, or <code>padding</code> triggers layout recalculations and will cause jank.</p>
+
+    <h4>Framer Motion: React-First Animation</h4>
+    <p>Framer Motion is the leading animation library for React. Its declarative API fits naturally into the React component model, and it handles the genuinely hard parts of animation — enter/exit transitions, layout animations, gesture-driven interactions — in a way that plain CSS cannot.</p>
+
+    <div class="code-wrap">
+      <div class="code-header"><div class="code-dots"><div class="code-dot dot-r"></div><div class="code-dot dot-y"></div><div class="code-dot dot-g"></div></div><div class="code-lang">JSX · Framer Motion</div></div>
+      <pre><code><span class="kw">import</span> { motion, AnimatePresence } <span class="kw">from</span> <span class="str">'framer-motion'</span>;
+
+<span class="kw">function</span> <span class="fn">NotificationList</span>({ notifications }) {
+  <span class="kw">return</span> (
+    &lt;<span class="cls">AnimatePresence</span>&gt;
+      {notifications.<span class="fn">map</span>(n =&gt; (
+        &lt;<span class="cls">motion.div</span>
+          key={n.id}
+          initial={{ opacity: <span class="num">0</span>, y: <span class="num">-12</span>, scale: <span class="num">0.95</span> }}
+          animate={{ opacity: <span class="num">1</span>,  y: <span class="num">0</span>,   scale: <span class="num">1</span>    }}
+          exit={{   opacity: <span class="num">0</span>,  y: <span class="num">-8</span>,  scale: <span class="num">0.95</span> }}
+          transition={{ duration: <span class="num">0.2</span>, ease: <span class="str">'easeOut'</span> }}
+          layout
+          className=<span class="str">"notification"</span>
+        &gt;
+          {n.message}
+        &lt;/<span class="cls">motion.div</span>&gt;
+      ))}
+    &lt;/<span class="cls">AnimatePresence</span>&gt;
+  );
+}</code></pre>
+    </div>
+
+    <div class="callout c-warn">
+      <div class="callout-ico">⚡</div>
+      <div class="callout-body">
+        <div class="callout-title">Respect prefers-reduced-motion</div>
+        <p>Always honor the <code>prefers-reduced-motion</code> media query. Users with vestibular disorders can experience real discomfort from excessive animation. In Framer Motion, you can use <code>useReducedMotion()</code> to detect this preference and reduce or eliminate animations accordingly.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="sec-divider"></div>
+
+  <!-- ─── PART 2 ─── -->
+  <div class="part-divider">
+    <div class="part-divider-bar"></div>
+    <div class="part-divider-label">Part Two</div>
+    <div class="part-divider-bar"></div>
+  </div>
+
+  <div class="part-header" id="part2">
+    <div class="part-eyebrow pe-perf">⚡ Part II</div>
+    <h2>Loading Faster — React Performance</h2>
+    <p>How to make React applications genuinely fast: measuring the right metrics, code splitting, memoization, and bundle optimization that actually moves the needle on real-world performance.</p>
+  </div>
+
+  <!-- Chapter 5 -->
+  <div class="chapter" id="ch5">
+    <div class="chapter-label">Chapter 05</div>
+    <h3 class="ch-title">Core Web Vitals & Performance Metrics</h3>
+
+    <p>You cannot optimize what you do not measure. Before reaching for any performance technique, you need to understand which metrics matter, how your application currently performs, and what the user impact of improvement would be. Google's Core Web Vitals are the standard performance metrics for web applications in 2025.</p>
+
+    <h4>The Three Core Web Vitals</h4>
+
+    <div class="perf-metric">
+      <div class="perf-metric-head">
+        <span class="perf-metric-name">LCP — Largest Contentful Paint</span>
+        <span class="perf-metric-val val-good">Good: &lt; 2.5s</span>
+      </div>
+      <div class="perf-bar-bg"><div class="perf-bar-fill fill-good" style="width:30%"></div></div>
+      <div class="perf-metric-desc">Measures how long it takes for the largest visible element (hero image, heading, etc.) to appear. This is the primary measure of perceived load speed.</div>
+    </div>
+
+    <div class="perf-metric">
+      <div class="perf-metric-head">
+        <span class="perf-metric-name">INP — Interaction to Next Paint</span>
+        <span class="perf-metric-val val-warn">Good: &lt; 200ms</span>
+      </div>
+      <div class="perf-bar-bg"><div class="perf-bar-fill fill-warn" style="width:50%"></div></div>
+      <div class="perf-metric-desc">Replaced FID in 2024. Measures the responsiveness of the page to user interactions (clicks, taps, keyboard input) throughout the page's lifecycle.</div>
+    </div>
+
+    <div class="perf-metric">
+      <div class="perf-metric-head">
+        <span class="perf-metric-name">CLS — Cumulative Layout Shift</span>
+        <span class="perf-metric-val val-good">Good: &lt; 0.1</span>
+      </div>
+      <div class="perf-bar-bg"><div class="perf-bar-fill fill-good" style="width:20%"></div></div>
+      <div class="perf-metric-desc">Measures visual stability — how much the layout unexpectedly shifts during page load. Images without dimensions, late-loading fonts, and dynamic content injection are common causes.</div>
+    </div>
+
+    <h4>Measuring with Lighthouse and React DevTools</h4>
+    <p>Chrome's Lighthouse audit (available in DevTools → Lighthouse tab) gives you an overall score and specific recommendations. The React DevTools Profiler shows you which components are rendering, how long they take, and why they re-rendered — this is your first tool when diagnosing runtime performance issues in React.</p>
+
+    <p>Two key metrics the React Profiler reveals: <strong>wasted renders</strong> (components that re-rendered but produced identical output) and <strong>long render times</strong> (components whose render function takes more than a few milliseconds). Both are actionable targets for optimization.</p>
+  </div>
+
+  <!-- Chapter 6 -->
+  <div class="chapter" id="ch6">
+    <div class="chapter-label">Chapter 06</div>
+    <h3 class="ch-title">Code Splitting & Lazy Loading</h3>
+
+    <p>The single most impactful thing you can do to improve React application load times is to reduce the amount of JavaScript that needs to be downloaded and parsed before the user sees anything useful. Code splitting is the technique of breaking your bundle into smaller chunks that are loaded on demand.</p>
+
+    <h4>React.lazy and Suspense</h4>
+    <p>React's built-in <code>React.lazy()</code> and <code>Suspense</code> make route-level code splitting straightforward. Every route becomes its own chunk that is only downloaded when the user navigates to it:</p>
+
+    <div class="code-wrap">
+      <div class="code-header"><div class="code-dots"><div class="code-dot dot-r"></div><div class="code-dot dot-y"></div><div class="code-dot dot-g"></div></div><div class="code-lang">JSX · Route-level Code Splitting</div></div>
+      <pre><code><span class="kw">import</span> { lazy, Suspense } <span class="kw">from</span> <span class="str">'react'</span>;
+<span class="kw">import</span> { Routes, Route } <span class="kw">from</span> <span class="str">'react-router-dom'</span>;
+<span class="kw">import</span> <span class="cls">PageSkeleton</span> <span class="kw">from</span> <span class="str">'./PageSkeleton'</span>;
+
+<span class="cmt">// Each page is a separate bundle — only loaded when visited</span>
+<span class="kw">const</span> <span class="cls">Home</span>      = <span class="fn">lazy</span>(() =&gt; <span class="kw">import</span>(<span class="str">'./pages/Home'</span>));
+<span class="kw">const</span> <span class="cls">Dashboard</span> = <span class="fn">lazy</span>(() =&gt; <span class="kw">import</span>(<span class="str">'./pages/Dashboard'</span>));
+<span class="kw">const</span> <span class="cls">Settings</span>  = <span class="fn">lazy</span>(() =&gt; <span class="kw">import</span>(<span class="str">'./pages/Settings'</span>));
+<span class="kw">const</span> <span class="cls">Analytics</span> = <span class="fn">lazy</span>(() =&gt; <span class="kw">import</span>(<span class="str">'./pages/Analytics'</span>));
+
+<span class="kw">export function</span> <span class="fn">AppRoutes</span>() {
+  <span class="kw">return</span> (
+    &lt;<span class="cls">Suspense</span> fallback={&lt;<span class="cls">PageSkeleton</span> /&gt;}&gt;
+      &lt;<span class="cls">Routes</span>&gt;
+        &lt;<span class="cls">Route</span> path=<span class="str">"/"</span>          element={&lt;<span class="cls">Home</span> /&gt;} /&gt;
+        &lt;<span class="cls">Route</span> path=<span class="str">"/dashboard"</span> element={&lt;<span class="cls">Dashboard</span> /&gt;} /&gt;
+        &lt;<span class="cls">Route</span> path=<span class="str">"/settings"</span>  element={&lt;<span class="cls">Settings</span> /&gt;} /&gt;
+        &lt;<span class="cls">Route</span> path=<span class="str">"/analytics"</span> element={&lt;<span class="cls">Analytics</span> /&gt;} /&gt;
+      &lt;/<span class="cls">Routes</span>&gt;
+    &lt;/<span class="cls">Suspense</span>&gt;
+  );
+}</code></pre>
+    </div>
+
+    <h4>Image Optimization: The Biggest Win You're Probably Leaving</h4>
+    <p>Images are the single largest contributor to page weight in most applications. Every image should be: served in WebP or AVIF format (30–50% smaller than JPEG/PNG), sized to its display dimensions (not larger), lazy-loaded when it is below the fold, and given explicit <code>width</code> and <code>height</code> attributes to prevent layout shift.</p>
+
+    <div class="compare">
+      <div class="compare-side compare-bad">
+        <div class="compare-label">❌ Slow</div>
+        <div class="code-wrap">
+          <pre><code><span class="cmt">// No optimization</span>
+&lt;img
+  src=<span class="str">"/hero.jpg"</span>
+  alt=<span class="str">"Hero"</span>
+/&gt;
+<span class="cmt">// 1.2MB, wrong format,
+// no lazy load, no size</span></code></pre>
+        </div>
+      </div>
+      <div class="compare-side compare-good">
+        <div class="compare-label">✓ Fast</div>
+        <div class="code-wrap">
+          <pre><code><span class="cmt">// Optimized</span>
+&lt;img
+  src=<span class="str">"/hero.webp"</span>
+  alt=<span class="str">"Hero"</span>
+  width=<span class="num">{1200}</span>
+  height=<span class="num">{600}</span>
+  loading=<span class="str">"eager"</span>
+  fetchpriority=<span class="str">"high"</span>
+/&gt;</code></pre>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Chapter 7 -->
+  <div class="chapter" id="ch7">
+    <div class="chapter-label">Chapter 07</div>
+    <h3 class="ch-title">Memoization, Hooks & State Optimization</h3>
+
+    <p>React's rendering model is straightforward: when a component's state or props change, it re-renders. The performance challenge is preventing <em>unnecessary</em> re-renders — renders triggered by unrelated state changes that produce identical output.</p>
+
+    <h4>React.memo, useMemo, and useCallback</h4>
+    <p>React provides three memoization primitives. Use them judiciously — premature memoization adds complexity without benefit, and the memoization overhead itself has a cost.</p>
+
+    <div class="code-wrap">
+      <div class="code-header"><div class="code-dots"><div class="code-dot dot-r"></div><div class="code-dot dot-y"></div><div class="code-dot dot-g"></div></div><div class="code-lang">JSX · Memoization Patterns</div></div>
+      <pre><code><span class="kw">import</span> { memo, useMemo, useCallback } <span class="kw">from</span> <span class="str">'react'</span>;
+
+<span class="cmt">// React.memo: skip re-render if props haven't changed</span>
+<span class="kw">const</span> <span class="cls">ExpensiveTable</span> = <span class="fn">memo</span>(<span class="kw">function</span> <span class="fn">ExpensiveTable</span>({ data, columns }) {
+  <span class="kmt">// Only re-renders when data or columns reference changes</span>
+  <span class="kw">return</span> &lt;table&gt;{<span class="cmt">/* ... */</span>}&lt;/table&gt;;
+});
+
+<span class="kw">function</span> <span class="fn">Dashboard</span>({ rawData }) {
+  <span class="cmt">// useMemo: cache expensive computation</span>
+  <span class="kw">const</span> processedData = <span class="fn">useMemo</span>(() =&gt; {
+    <span class="kw">return</span> rawData
+      .<span class="fn">filter</span>(item =&gt; item.active)
+      .<span class="fn">sort</span>((a, b) =&gt; b.value - a.value)
+      .<span class="fn">slice</span>(<span class="num">0</span>, <span class="num">100</span>);
+  }, [rawData]); <span class="cmt">// only recomputes when rawData changes</span>
+
+  <span class="cmt">// useCallback: stable function reference for child props</span>
+  <span class="kw">const</span> handleRowClick = <span class="fn">useCallback</span>((rowId) =&gt; {
+    <span class="fn">navigateToDetail</span>(rowId);
+  }, []); <span class="cmt">// stable — never recreated</span>
+
+  <span class="kw">return</span> &lt;<span class="cls">ExpensiveTable</span> data={processedData} onRowClick={handleRowClick} /&gt;;
+}</code></pre>
+    </div>
+
+    <h4>State Architecture: Keep State Close to Where It's Used</h4>
+    <p>A common React performance mistake is putting state too high in the component tree. When state lives in a parent component, all children re-render when it changes — even children that don't use that state. The solution: <strong>state colocation</strong>. Keep state as close as possible to the components that actually use it. Only lift state when multiple components genuinely need to share it.</p>
+
+    <div class="callout c-react">
+      <div class="callout-ico">⚛</div>
+      <div class="callout-body">
+        <div class="callout-title">The Rule of Thumb</div>
+        <p>Profile before optimizing. Add <code>React.memo</code> or <code>useMemo</code> only after the React Profiler confirms a component is a genuine performance bottleneck. Memoization everywhere adds cognitive overhead and can actually worsen performance in data-heavy apps.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chapter 8 -->
+  <div class="chapter" id="ch8">
+    <div class="chapter-label">Chapter 08</div>
+    <h3 class="ch-title">Bundle Optimization & Build Tooling</h3>
+
+    <p>Even perfectly-optimized React code can ship slowly if the build pipeline is not configured to produce lean output. Modern build tools — Vite, esbuild, Rollup — handle most optimizations automatically, but understanding what they do (and what they don't do by default) lets you squeeze out meaningful additional gains.</p>
+
+    <h4>Analyzing Your Bundle</h4>
+    <p>Before optimizing your bundle, visualize it. The <code>rollup-plugin-visualizer</code> (for Vite projects) produces an interactive treemap showing exactly which packages contribute to your bundle size. Common surprises: large date libraries (moment.js is notorious), icon libraries that import all icons instead of just the ones you use, and heavy chart libraries that could be replaced with lighter alternatives.</p>
+
+    <h4>Tree Shaking and Named Imports</h4>
+    <p>Tree shaking automatically removes unused code from your bundle — but only when your imports are written correctly. Named imports allow the bundler to identify and eliminate unused exports:</p>
+
+    <div class="compare">
+      <div class="compare-side compare-bad">
+        <div class="compare-label">❌ Includes whole library</div>
+        <div class="code-wrap">
+          <pre><code><span class="kw">import</span> _ <span class="kw">from</span> <span class="str">'lodash'</span>;
+<span class="cmt">// Ships all of lodash (~70KB)</span>
+<span class="kw">const</span> x = _.debounce(fn, <span class="num">300</span>);</code></pre>
+        </div>
+      </div>
+      <div class="compare-side compare-good">
+        <div class="compare-label">✓ Only imports what's used</div>
+        <div class="code-wrap">
+          <pre><code><span class="kw">import</span> debounce <span class="kw">from</span> <span class="str">'lodash/debounce'</span>;
+<span class="cmt">// Ships only debounce (~2KB)</span>
+<span class="kw">const</span> x = <span class="fn">debounce</span>(fn, <span class="num">300</span>);</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <h4>Preloading Critical Resources</h4>
+    <p>For resources that are always needed — your main font, a critical CSS file, the JavaScript chunk for your landing page — preloading tells the browser to fetch them at the highest priority, before the parser would normally discover them. Add <code>&lt;link rel="preload"&gt;</code> tags for your most critical assets in your <code>index.html</code>.</p>
+
+  </div>
+
+  <div class="sec-divider"></div>
+
+  <!-- ─── PART 3 ─── -->
+  <div class="part-divider">
+    <div class="part-divider-bar"></div>
+    <div class="part-divider-label">Part Three</div>
+    <div class="part-divider-bar"></div>
+  </div>
+
+  <div class="part-header" id="part3">
+    <div class="part-eyebrow pe-git">⎇ Part III</div>
+    <h2>Git Commands — Complete Reference</h2>
+    <p>The Git commands that professional developers use every day, explained with context, practical examples, and the team workflows that make collaboration smooth.</p>
+  </div>
+
+  <!-- Chapter 9 -->
+  <div class="chapter" id="ch9">
+    <div class="chapter-label">Chapter 09</div>
+    <h3 class="ch-title">Essential Daily Git Workflows</h3>
+
+    <p>Git is the foundation of every professional development workflow. Yet many developers use only a fraction of its capabilities — cycling through <code>add</code>, <code>commit</code>, and <code>push</code> without understanding the more powerful commands that make collaboration cleaner, history more readable, and mistakes easier to recover from.</p>
+
+    <h4>The Fundamental Commands</h4>
+
+    <table class="git-table">
+      <thead>
+        <tr><th>Command</th><th>What It Does</th><th>When to Use</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>git status</code></td><td>Shows working tree status — modified, staged, untracked files</td><td>Before every commit. Know what you're committing.</td></tr>
+        <tr><td><code>git diff</code></td><td>Shows unstaged changes line by line</td><td>Before staging to review exactly what changed</td></tr>
+        <tr><td><code>git diff --staged</code></td><td>Shows staged changes that will go into the next commit</td><td>Final review before committing</td></tr>
+        <tr><td><code>git add -p</code></td><td>Interactive staging — choose specific hunks of changes</td><td>When a file has multiple unrelated changes</td></tr>
+        <tr><td><code>git log --oneline --graph</code></td><td>Visual branch history in the terminal</td><td>Understanding branch topology</td></tr>
+        <tr><td><code>git stash</code></td><td>Temporarily shelves uncommitted changes</td><td>Switching branches without committing WIP</td></tr>
+        <tr><td><code>git stash pop</code></td><td>Restores the most recent stash</td><td>Returning to stashed work</td></tr>
+      </tbody>
+    </table>
+
+    <h4>Writing Good Commit Messages</h4>
+    <p>A good commit message is a gift to your future self and your team. The convention most teams follow is the <strong>Conventional Commits</strong> format: a type prefix, an optional scope, and a short imperative description:</p>
+
+    <div class="code-wrap">
+      <div class="code-header"><div class="code-dots"><div class="code-dot dot-r"></div><div class="code-dot dot-y"></div><div class="code-dot dot-g"></div></div><div class="code-lang">Terminal · Commit Messages</div></div>
+      <pre><code><span class="cmt"># Format: type(scope): description</span>
+
+<span class="git-cmd">git commit</span> <span class="git-flag">-m</span> <span class="git-arg">"feat(auth): add OAuth2 login with Google"</span>
+<span class="git-cmd">git commit</span> <span class="git-flag">-m</span> <span class="git-arg">"fix(cart): prevent duplicate items on rapid click"</span>
+<span class="git-cmd">git commit</span> <span class="git-flag">-m</span> <span class="git-arg">"perf(dashboard): memoize chart data calculation"</span>
+<span class="git-cmd">git commit</span> <span class="git-flag">-m</span> <span class="git-arg">"refactor(api): extract request helpers to shared util"</span>
+<span class="git-cmd">git commit</span> <span class="git-flag">-m</span> <span class="git-arg">"docs(readme): update setup instructions for Bun"</span>
+<span class="git-cmd">git commit</span> <span class="git-flag">-m</span> <span class="git-arg">"test(checkout): add integration tests for payment flow"</span>
+<span class="git-cmd">git commit</span> <span class="git-flag">-m</span> <span class="git-arg">"chore(deps): upgrade React to 19.1"</span>
+
+<span class="cmt"># Types: feat, fix, perf, refactor, docs, test, chore, style, ci</span></code></pre>
+    </div>
+  </div>
+
+  <!-- Chapter 10 -->
+  <div class="chapter" id="ch10">
+    <div class="chapter-label">Chapter 10</div>
+    <h3 class="ch-title">Branching, Merging & Rebasing</h3>
+
+    <p>Branch management is where teams succeed or struggle with Git. The core insight: branches are cheap in Git. Use them liberally for features, bug fixes, experiments, and even small UI changes. A clean branch strategy means you can always ship a hotfix without worrying about half-finished features interfering.</p>
+
+    <h4>Branch Strategies: Git Flow vs. Trunk-Based</h4>
+    <p><strong>Git Flow</strong> uses long-lived branches (main, develop, feature/*, release/*, hotfix/*). It works well for teams that release infrequently with discrete version numbers. <strong>Trunk-Based Development</strong> has everyone working on short-lived branches that merge directly to main (or trunk) multiple times a day. It is better suited to continuous deployment and CI/CD pipelines — and is the approach most modern React teams use.</p>
+
+    <div class="code-wrap">
+      <div class="code-header"><div class="code-dots"><div class="code-dot dot-r"></div><div class="code-dot dot-y"></div><div class="code-dot dot-g"></div></div><div class="code-lang">Terminal · Branch Workflow</div></div>
+      <pre><code><span class="cmt"># Create and switch to a feature branch</span>
+<span class="git-cmd">git checkout</span> <span class="git-flag">-b</span> <span class="git-arg">feature/user-profile-redesign</span>
+
+<span class="cmt"># List branches (local + remote)</span>
+<span class="git-cmd">git branch</span> <span class="git-flag">-a</span>
+
+<span class="cmt"># Pull latest main and rebase your branch onto it</span>
+<span class="git-cmd">git fetch</span> origin
+<span class="git-cmd">git rebase</span> origin/main
+
+<span class="cmt"># Interactive rebase — squash last 3 commits into one clean commit</span>
+<span class="git-cmd">git rebase</span> <span class="git-flag">-i</span> HEAD~3
+
+<span class="cmt"># Merge feature branch into main (fast-forward if possible)</span>
+<span class="git-cmd">git checkout</span> main
+<span class="git-cmd">git merge</span> <span class="git-flag">--ff-only</span> feature/user-profile-redesign
+
+<span class="cmt"># Delete merged branch (local + remote)</span>
+<span class="git-cmd">git branch</span> <span class="git-flag">-d</span> feature/user-profile-redesign
+<span class="git-cmd">git push</span> origin <span class="git-flag">--delete</span> feature/user-profile-redesign</code></pre>
+    </div>
+
+    <h4>Resolving Merge Conflicts</h4>
+    <p>Merge conflicts happen when two branches modify the same lines of code. They are not emergencies — they are just decisions that Git cannot make automatically on your behalf. When you encounter a conflict, Git marks the conflicting sections in the file with <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> / <code>=======</code> / <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> markers. Your job is to edit the file to produce the correct final state, then stage and continue the merge or rebase.</p>
+
+    <div class="callout c-purple">
+      <div class="callout-ico">⎇</div>
+      <div class="callout-body">
+        <div class="callout-title">Rebase vs Merge</div>
+        <p>Use <strong>rebase</strong> to integrate changes from main into your feature branch — it keeps your history linear and avoids noisy merge commits. Use <strong>merge</strong> when integrating a completed feature into main, so the PR appears as a discrete unit in the history. Never rebase commits that have already been pushed to a shared remote branch.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chapter 11 -->
+  <div class="chapter" id="ch11">
+    <div class="chapter-label">Chapter 11</div>
+    <h3 class="ch-title">Advanced Git for Team Projects</h3>
+
+    <p>Beyond the daily workflow commands, several advanced Git capabilities are essential for professional React development teams — from recovering from mistakes to maintaining clean, searchable project history.</p>
+
+    <div class="code-wrap">
+      <div class="code-header"><div class="code-dots"><div class="code-dot dot-r"></div><div class="code-dot dot-y"></div><div class="code-dot dot-g"></div></div><div class="code-lang">Terminal · Advanced Commands</div></div>
+      <pre><code><span class="cmt"># ── RECOVERY ────────────────────────────────────</span>
+
+<span class="cmt"># Undo last commit but keep changes staged</span>
+<span class="git-cmd">git reset</span> <span class="git-flag">--soft</span> HEAD~1
+
+<span class="cmt"># Undo last commit and unstage changes (keep working tree)</span>
+<span class="git-cmd">git reset</span> <span class="git-flag">--mixed</span> HEAD~1
+
+<span class="cmt"># Hard reset to a specific commit (DESTRUCTIVE — lose all changes)</span>
+<span class="git-cmd">git reset</span> <span class="git-flag">--hard</span> abc1234
+
+<span class="cmt"># Restore a deleted file</span>
+<span class="git-cmd">git checkout</span> HEAD -- src/components/DeletedComponent.jsx
+
+<span class="cmt"># See all actions taken — lifesaver for recovering "lost" commits</span>
+<span class="git-cmd">git reflog</span>
+
+<span class="cmt"># ── INVESTIGATION ───────────────────────────────</span>
+
+<span class="cmt"># Find which commit introduced a bug (binary search)</span>
+<span class="git-cmd">git bisect</span> start
+<span class="git-cmd">git bisect</span> bad              <span class="cmt"># current commit is broken</span>
+<span class="git-cmd">git bisect</span> good v1.2.0      <span class="cmt"># this version was fine</span>
+<span class="cmt"># Git checks out midpoints; you mark each good/bad until found</span>
+
+<span class="cmt"># See who wrote each line of a file</span>
+<span class="git-cmd">git blame</span> src/utils/auth.js
+
+<span class="cmt"># Search all commits for a string (find when something was added)</span>
+<span class="git-cmd">git log</span> <span class="git-flag">-S</span> <span class="git-arg">"refreshToken"</span> <span class="git-flag">--oneline</span>
+
+<span class="cmt"># ── CHERRY-PICK ─────────────────────────────────</span>
+
+<span class="cmt"># Apply a specific commit from another branch to the current branch</span>
+<span class="git-cmd">git cherry-pick</span> abc1234</code></pre>
+    </div>
+
+    <h4>Git Hooks for Automated Quality Gates</h4>
+    <p>Git hooks are scripts that run automatically at key points in the Git workflow. Using <strong>Husky</strong> (a popular Node.js tool for managing Git hooks) with <strong>lint-staged</strong>, you can automatically run ESLint, Prettier, and TypeScript checks before every commit — ensuring no broken or unformatted code ever reaches your repository.</p>
+
+    <div class="code-wrap">
+      <div class="code-header"><div class="code-dots"><div class="code-dot dot-r"></div><div class="code-dot dot-y"></div><div class="code-dot dot-g"></div></div><div class="code-lang">JSON · package.json · Husky + lint-staged</div></div>
+      <pre><code>{
+  <span class="attr">"scripts"</span>: {
+    <span class="attr">"prepare"</span>: <span class="str">"husky"</span>
+  },
+  <span class="attr">"lint-staged"</span>: {
+    <span class="attr">"*.{ts,tsx}"</span>: [
+      <span class="str">"eslint --fix"</span>,
+      <span class="str">"prettier --write"</span>,
+      <span class="str">"tsc --noEmit"</span>
+    ],
+    <span class="attr">"*.{css,json,md}"</span>: [
+      <span class="str">"prettier --write"</span>
+    ]
+  }
+}
+
+<span class="cmt">// .husky/pre-commit (auto-created by Husky)</span>
+<span class="cmt">// npx lint-staged</span></code></pre>
+    </div>
+
+  </div>
+
+  <div class="sec-divider"></div>
+
+  <!-- ─── PART 4 ─── -->
+  <div class="part-divider">
+    <div class="part-divider-bar"></div>
+    <div class="part-divider-label">Part Four</div>
+    <div class="part-divider-bar"></div>
+  </div>
+
+  <div class="part-header" id="part4">
+    <div class="part-eyebrow pe-secure">🔒 Part IV</div>
+    <h2>Staying Secure While Vibe Coding</h2>
+    <p>Vibe coding — letting AI generate large swathes of your codebase — is becoming common. But speed without security awareness is just technical debt with a bright future. Here is how to stay fast and stay safe.</p>
+  </div>
+
+  <!-- Chapter 12 -->
+  <div class="chapter" id="ch12">
+    <div class="chapter-label">Chapter 12</div>
+    <h3 class="ch-title">What Is Vibe Coding & Its Security Risks</h3>
+
+    <p class="lead-p">Vibe coding is the practice of using AI tools — Cursor, GitHub Copilot, Claude, ChatGPT — to generate large amounts of application code rapidly, often by describing features in natural language and accepting AI-generated implementations with minimal manual review. It is genuinely powerful, and genuinely dangerous if you do not understand its limitations.</p>
+
+    <p>The core security risk of vibe coding is not that AI generates intentionally malicious code — it is that AI generates plausible-looking code that has subtle security flaws, and developers accept it without sufficient review because it "looks right." The AI is pattern-matching on a huge corpus of code, including code with known vulnerabilities.</p>
+
+    <h4>The Most Common Security Flaws in AI-Generated React Code</h4>
+
+    <ul class="danger-list">
+      <li><strong>XSS via dangerouslySetInnerHTML:</strong> AI frequently reaches for <code>dangerouslySetInnerHTML</code> as the easy solution for rendering HTML content. Any user-supplied content rendered this way without sanitization is an XSS vulnerability.</li>
+      <li><strong>API keys in client-side code:</strong> AI may generate code that uses API keys directly in React components. Any key in client-side code is exposed to anyone who opens DevTools.</li>
+      <li><strong>Missing input validation:</strong> AI-generated forms often lack robust input validation, especially server-side validation. Client-side only validation is trivial to bypass.</li>
+      <li><strong>SQL injection via string interpolation:</strong> In full-stack Next.js apps, AI may generate database queries using string interpolation instead of parameterized queries.</li>
+      <li><strong>Insecure direct object references (IDOR):</strong> AI-generated API routes often check if a user is authenticated but don't check if the authenticated user owns the resource they're accessing.</li>
+      <li><strong>Overly permissive CORS configuration:</strong> AI frequently suggests <code>cors({ origin: '*' })</code> as a quick fix for CORS errors — this allows any website to make requests to your API.</li>
+      <li><strong>Exposed .env files committed to Git:</strong> AI may generate <code>.gitignore</code> files that don't properly exclude environment files, or suggest patterns that inadvertently commit secrets.</li>
+    </ul>
+
+    <div class="callout c-danger">
+      <div class="callout-ico">🚨</div>
+      <div class="callout-body">
+        <div class="callout-title">The Cardinal Rule</div>
+        <p>Never trust AI-generated authentication, authorization, payment processing, or cryptography code without a thorough manual review. These are the categories where flaws are most consequential and hardest to detect from casual reading.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chapter 13 -->
+  <div class="chapter" id="ch13">
+    <div class="chapter-label">Chapter 13</div>
+    <h3 class="ch-title">Security Checklist for AI-Assisted React Code</h3>
+
+    <h4>Preventing XSS in React</h4>
+    <p>React's JSX automatically escapes string values, making many XSS attacks impossible. But there are specific patterns to watch for:</p>
+
+    <div class="code-wrap">
+      <div class="code-header"><div class="code-dots"><div class="code-dot dot-r"></div><div class="code-dot dot-y"></div><div class="code-dot dot-g"></div></div><div class="code-lang">JSX · XSS Prevention</div></div>
+      <pre><code><span class="cmt">// ❌ DANGEROUS: never do this with user content</span>
+<span class="kw">function</span> <span class="fn">UserBio</span>({ bio }) {
+  <span class="kw">return</span> &lt;div dangerouslySetInnerHTML={{ __html: bio }} /&gt;;
+}
+
+<span class="cmt">// ✓ SAFE: sanitize before rendering HTML</span>
+<span class="kw">import</span> DOMPurify <span class="kw">from</span> <span class="str">'dompurify'</span>;
+
+<span class="kw">function</span> <span class="fn">UserBio</span>({ bio }) {
+  <span class="kw">const</span> cleanBio = DOMPurify.<span class="fn">sanitize</span>(bio, {
+    ALLOWED_TAGS: [<span class="str">'b'</span>, <span class="str">'i'</span>, <span class="str">'em'</span>, <span class="str">'strong'</span>, <span class="str">'p'</span>, <span class="str">'br'</span>],
+    ALLOWED_ATTR: [],
+  });
+  <span class="kw">return</span> &lt;div dangerouslySetInnerHTML={{ __html: cleanBio }} /&gt;;
+}
+
+<span class="cmt">// ✓ BEST: if you don't need HTML, don't use it</span>
+<span class="kw">function</span> <span class="fn">UserBio</span>({ bio }) {
+  <span class="kw">return</span> &lt;p&gt;{bio}&lt;/p&gt;; <span class="cmt">// React escapes this automatically</span>
+}</code></pre>
+    </div>
+
+    <h4>Keeping Secrets Secret</h4>
+
+    <div class="code-wrap">
+      <div class="code-header"><div class="code-dots"><div class="code-dot dot-r"></div><div class="code-dot dot-y"></div><div class="code-dot dot-g"></div></div><div class="code-lang">JS · Secret Management</div></div>
+      <pre><code><span class="cmt">// ❌ NEVER: API keys in client-side React code</span>
+<span class="kw">const</span> response = <span class="kw">await</span> <span class="fn">fetch</span>(url, {
+  headers: { <span class="str">'Authorization'</span>: <span class="str">'Bearer sk-prod-abc123'</span> } <span class="cmt">// exposed!</span>
+});
+
+<span class="cmt">// ✓ CORRECT: server-side route handles the secret</span>
+<span class="cmt">// app/api/generate/route.ts (Next.js Server Route)</span>
+<span class="kw">export async function</span> <span class="fn">POST</span>(req) {
+  <span class="kw">const</span> apiKey = process.env.OPENAI_API_KEY; <span class="cmt">// never NEXT_PUBLIC_</span>
+  <span class="kw">const</span> response = <span class="kw">await</span> <span class="fn">fetch</span>(<span class="str">'https://api.openai.com/v1/chat/completions'</span>, {
+    headers: { <span class="str">'Authorization'</span>: <span class="str">`Bearer </span>${apiKey}<span class="str">`</span> },
+    <span class="cmt">// ...</span>
+  });
+  <span class="kw">return</span> <span class="cls">Response</span>.<span class="fn">json</span>(<span class="kw">await</span> response.<span class="fn">json</span>());
+}</code></pre>
+    </div>
+
+    <h4>Authorization: Always Check Ownership</h4>
+
+    <div class="code-wrap">
+      <div class="code-header"><div class="code-dots"><div class="code-dot dot-r"></div><div class="code-dot dot-y"></div><div class="code-dot dot-g"></div></div><div class="code-lang">TS · IDOR Prevention</div></div>
+      <pre><code><span class="cmt">// ❌ VULNERABLE: only checks authentication, not authorization</span>
+<span class="kw">export async function</span> <span class="fn">GET</span>(req, { params }) {
+  <span class="kw">const</span> session = <span class="kw">await</span> <span class="fn">getServerSession</span>();
+  <span class="kw">if</span> (!session) <span class="kw">return</span> <span class="fn">unauthorized</span>();
+  <span class="cmt">// Any logged-in user can read any document!</span>
+  <span class="kw">const</span> doc = <span class="kw">await</span> db.documents.<span class="fn">findById</span>(params.id);
+  <span class="kw">return</span> <span class="cls">Response</span>.<span class="fn">json</span>(doc);
+}
+
+<span class="cmt">// ✓ SAFE: checks that the user owns the resource</span>
+<span class="kw">export async function</span> <span class="fn">GET</span>(req, { params }) {
+  <span class="kw">const</span> session = <span class="kw">await</span> <span class="fn">getServerSession</span>();
+  <span class="kw">if</span> (!session) <span class="kw">return</span> <span class="fn">unauthorized</span>();
+
+  <span class="kw">const</span> doc = <span class="kw">await</span> db.documents.<span class="fn">findById</span>(params.id);
+  <span class="kw">if</span> (!doc || doc.userId !== session.user.id) {
+    <span class="kw">return</span> <span class="fn">forbidden</span>(); <span class="cmt">// return 403, not 404 (don't leak existence)</span>
+  }
+  <span class="kw">return</span> <span class="cls">Response</span>.<span class="fn">json</span>(doc);
+}</code></pre>
+    </div>
+
+    <h4>The Complete Vibe Coding Security Checklist</h4>
+
+    <ul class="checklist">
+      <li><strong>Review all authentication and authorization logic</strong> — never accept AI-generated auth code without reading every line</li>
+      <li><strong>Confirm .env and .env.local are in .gitignore</strong> — run <code>git check-ignore .env</code> to verify</li>
+      <li><strong>Check all API routes for ownership validation</strong> — authenticated ≠ authorized</li>
+      <li><strong>Scan for dangerouslySetInnerHTML</strong> — every use must be sanitized or eliminated</li>
+      <li><strong>Ensure no secrets use NEXT_PUBLIC_ prefix</strong> — anything with this prefix ships to the browser</li>
+      <li><strong>Verify all database queries use parameterized inputs</strong> — never string-interpolate user data into queries</li>
+      <li><strong>Review CORS configuration</strong> — explicitly list allowed origins, never use wildcard in production</li>
+      <li><strong>Run <code>npm audit</code> regularly</strong> — catch vulnerable dependencies before they become incidents</li>
+      <li><strong>Install a Content Security Policy (CSP) header</strong> — last line of defense against XSS</li>
+      <li><strong>Use rate limiting on all API routes</strong> — prevent abuse and credential stuffing</li>
+    </ul>
+  </div>
+
+  <!-- Chapter 14 -->
+  <div class="chapter" id="ch14">
+    <div class="chapter-label">Chapter 14</div>
+    <h3 class="ch-title">Sustainable & Safe AI Dev Habits</h3>
+
+    <p>The goal is not to be afraid of vibe coding — it is to build habits that let you move fast while maintaining the judgment to catch what AI gets wrong. Security-conscious AI-assisted development is a skill, and like all skills, it is built through deliberate practice.</p>
+
+    <blockquote>
+      <p>"Ship fast, but read the auth code. Always read the auth code."</p>
+    </blockquote>
+
+    <h4>Building a Personal Security Review Workflow</h4>
+    <p>Before you commit AI-generated code, add one step to your workflow: a quick security scan. This does not need to take long — a focused five-minute review of the new code's security-sensitive sections is often enough to catch the most common issues. Over time, pattern recognition improves and the review gets faster.</p>
+
+    <h4>Tools That Automate What They Can</h4>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon">🔍</div>
+        <div class="card-name">ESLint Security</div>
+        <div class="card-desc"><code>eslint-plugin-security</code> catches dangerous patterns like unsafe regex and eval usage automatically.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">📦</div>
+        <div class="card-name">npm audit</div>
+        <div class="card-desc">Built into npm. Run regularly or add <code>npm audit --audit-level=high</code> to your CI pipeline.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">🕵️</div>
+        <div class="card-name">git-secrets</div>
+        <div class="card-desc">Prevents committing secrets, API keys, and credentials to Git repositories as a pre-commit hook.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">🛡️</div>
+        <div class="card-name">Snyk</div>
+        <div class="card-desc">Scans dependencies and code for vulnerabilities, integrates with GitHub PRs for automated review.</div>
+      </div>
+    </div>
+
+    <h4>Your 4-Step Secure Vibe Coding Workflow</h4>
+
+    <div class="rm">
+      <div class="rm-item">
+        <div class="rm-spine">
+          <div class="rm-num rm-n1">1</div>
+          <div class="rm-line"></div>
+        </div>
+        <div class="rm-body">
+          <div class="rm-phase">Generate</div>
+          <h5>Use AI to generate the code</h5>
+          <p>Prompt with full context. Describe what the component should do, what data it handles, and any security constraints. The more context, the better the output.</p>
+        </div>
+      </div>
+      <div class="rm-item">
+        <div class="rm-spine">
+          <div class="rm-num rm-n2">2</div>
+          <div class="rm-line"></div>
+        </div>
+        <div class="rm-body">
+          <div class="rm-phase">Review</div>
+          <h5>Security-scan the generated code</h5>
+          <p>Run the security checklist above. Pay special attention to auth, secrets, database queries, and any user-data rendering. This takes 5 minutes — take it.</p>
+        </div>
+      </div>
+      <div class="rm-item">
+        <div class="rm-spine">
+          <div class="rm-num rm-n3">3</div>
+          <div class="rm-line"></div>
+        </div>
+        <div class="rm-body">
+          <div class="rm-phase">Test</div>
+          <h5>Write or generate tests</h5>
+          <p>Use AI to generate unit and integration tests. Tests catch regressions when you add new AI-generated code later. At minimum, test every API route with an unauthenticated request and a request with the wrong user's ID.</p>
+        </div>
+      </div>
+      <div class="rm-item">
+        <div class="rm-spine">
+          <div class="rm-num rm-n4">4</div>
+        </div>
+        <div class="rm-body">
+          <div class="rm-phase">Commit</div>
+          <h5>Clean commit with context</h5>
+          <p>Write a commit message that explains what the code does and any security decisions made (e.g., "feat(api): add document endpoint — ownership check on line 24"). Future-you will thank present-you.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout c-good">
+      <div class="callout-ico">🔒</div>
+      <div class="callout-body">
+        <div class="callout-title">Final Thought</div>
+        <p>Vibe coding is a superpower when wielded responsibly. The developers who will build the best things in the next five years are those who can harness AI's speed while maintaining the security awareness and engineering judgment that AI does not have. That combination — AI velocity plus human judgment — is the most valuable skill set in the industry right now.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Conclusion -->
+  <div class="sec-divider"></div>
+  <div class="chapter">
+    <div class="chapter-label">Conclusion</div>
+    <h3 class="ch-title">Bringing It All Together</h3>
+    <p class="lead-p">Building excellent React applications in 2025 is four disciplines, not one. Great design makes products worth using. Performance optimization makes them worth returning to. Clean Git workflows make teams worth working in. And security awareness makes everything worth trusting.</p>
+    <p>None of these disciplines is mastered overnight, but all of them are learnable through deliberate practice. Start with whatever is weakest in your current workflow. If your design is inconsistent, invest in a token system and a small component library. If your bundle is slow, run a Lighthouse audit and address the top three issues. If your Git history is a mess, adopt Conventional Commits and interactive rebase. If you're shipping AI-generated code without review, add the security checklist to your commit workflow.</p>
+    <p>Small, consistent improvements compound. A React developer who takes each of these disciplines seriously for a year will be genuinely exceptional. And in an ecosystem as fast-moving as React + AI, exceptional developers shape the tools and patterns everyone else uses.</p>
+    <p><strong>Build intentionally. Ship confidently. Stay secure.</strong></p>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-tags">
+    <span class="tag tag-react">⚛ React</span>
+    <span class="tag tag-perf">⚡ Performance</span>
+    <span class="tag tag-git">⎇ Git</span>
+    <span class="tag tag-secure">🔒 Security</span>
+  </div>
+  <p><strong>React Mastery Guide</strong> · Build Faster, Ship Smarter, Stay Secure</p>
+  <p>A comprehensive guide · Written June 2025 · ~10,000 words across 14 chapters</p>
+  <p style="margin-top:12px;font-size:12px;">
+    Library versions and best practices in the React ecosystem evolve frequently.<br>
+    Always verify recommendations against current official documentation.
+  </p>
+</footer>
+
+<script>
+  // Reading progress
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+    document.getElementById('progress').style.width = pct + '%';
+  });
+
+  // TOC toggle
+  function toggleTOC() {
+    const body = document.getElementById('toc-body');
+    const lbl  = document.getElementById('toc-lbl');
+    const hidden = body.style.display === 'none';
+    body.style.display = hidden ? '' : 'none';
+    lbl.textContent = hidden ? 'Collapse ↑' : 'Expand ↓';
+  }
+</script>
+
+</body>
+</html>
